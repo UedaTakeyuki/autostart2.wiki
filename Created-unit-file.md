@@ -23,7 +23,7 @@ WantedBy=multi-user.target
 ## 1. Change options
 If the makeunitfile script finds the ***replaceoptions.sh*** file in the same directory, makeunitfile reads it with the **source command** and changes the values of option ​​in the unit file from the defaults.
 
-- Example:
+Example:
 
 ```
 Restart=no
@@ -38,3 +38,9 @@ In replaceoptions.sh script, following pre-defined variables are available.
 - UNITFILE:  
   Path of the unit file that is creating.
 - UNITFILE:
+
+Example
+
+```
+ExecStart=${CMD}
+```
