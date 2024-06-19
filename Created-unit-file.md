@@ -20,7 +20,7 @@ WantedBy=multi-user.target
 ```
 
 # How to customize
-## 1. Change options
+## 1. Change options from default value
 If the makeunitfile script finds the ***replaceoptions.sh*** file in the same directory, makeunitfile reads it with the **source command** and changes the values of option ​​in the unit file from the defaults.
 
 Example:
@@ -44,3 +44,48 @@ Example
 ```
 ExecStart=${CMD}
 ```
+
+# 2. Add options to each sections.
+If the makeunitfile script finds the following script file in the same directory, makeunitfile executes it and adds these outputs to each section of the unit file.
+
+- script files
+  - add_to_unit_section.sh:  
+    Add outputs to the [unit] section.
+  - add_to_service_section.sh:  
+    Add outputs to the [service] section.
+  - ./set_default_install.sh:  
+    Add outputs to the [install] section.
+
+Example: [add_to_service_section.sh](https://github.com/UedaTakeyuki/autostart2/blob/main/add_to_service_section.sh)
+```
+#!/bin/bash
+cat << EOS
+User=pi
+Environment=DISPLAY=:0
+
+EOS
+```
+
+Created unit file will be like as follow:
+
+```
+[Unit]
+Description=Simple Unit file for autostart2.
+After=rc-local.service
+
+[Service]
+WorkingDirectory=/home/pi/github/autostart2
+ExecStart=autostart2
+Restart=always
+RestartSec=30
+Type=simple
+PIDFile=/var/run/autostart2.pid
+
+User=pi
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=multi-user.target
+```
+
+
