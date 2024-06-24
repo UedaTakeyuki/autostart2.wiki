@@ -88,4 +88,4 @@ Environment=DISPLAY=:0
 WantedBy=multi-user.target
 ```
 
-
+# 3. Pre-defined shell variable.
