@@ -45,6 +45,8 @@ Example
 ExecStart=${TARGET_DIR}/cl
 ```
 
+The ```${TARGET_DIR}``` mentioned above is a [Pre-defined shell variable](#3-pre-defined-shell-variable) I'll explain in a later section.
+
 # 2. Add options to each sections.
 If the makeunitfile script finds the following script file in the same directory, makeunitfile executes it and adds these outputs to each section of the unit file.
 
