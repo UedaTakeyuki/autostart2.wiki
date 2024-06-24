@@ -29,18 +29,6 @@ Example:
 Restart=no
 ```
 
-In replaceoptions.sh script, following pre-defined variables are available.
-
-- SCRIPT_DIR:  
-  Path that the scripts is running.
-- CMD:  
-  Command Name that is guessed by the folder name that the scripts running.
-- UNITFILE:  
-  Path of the unit file that is creating.
-- UNITFILE:
-
-Example
-
 ```
 ExecStart=${TARGET_DIR}/cl
 ```
