@@ -42,7 +42,7 @@ In replaceoptions.sh script, following pre-defined variables are available.
 Example
 
 ```
-ExecStart=${CMD}
+ExecStart=${TARGET_DIR}/cl
 ```
 
 # 2. Add options to each sections.
