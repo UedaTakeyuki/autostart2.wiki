@@ -47,7 +47,7 @@ ExecStart=${TARGET_DIR}/cl
 
 The ```${TARGET_DIR}``` mentioned above is a [Pre-defined shell variable](#3-pre-defined-shell-variable) I'll explain in a later section.
 
-# 2. Add options to each sections.
+# 2. Add options to each section.
 If the makeunitfile script finds the following script file in the same directory, makeunitfile executes it and adds these outputs to each section of the unit file.
 
 - script files
@@ -91,3 +91,11 @@ WantedBy=multi-user.target
 ```
 
 # 3. Pre-defined shell variable.
+There are **Pre-defined shell variables*** which is available in both ```1. Change options from default value``` script and ```2. Add options to each section``` script as follows:
+
+- TARGET_DIR:  
+  The full path of the folder that contains service.
+- CMD:  
+  The command name that the autostart guessed.
+- UNITFILE:  
+  The full path of creating unit file.
