@@ -40,16 +40,16 @@ If the file ExeOptions.txt is found, its content will be appended to ExecStart a
 
 Example:
 
-In the ```/home/ueda/github/pocketbase``` folder with ```ExeOptions.txt``` file as follows:
+In the ```/home/pi/github/pocketbase``` folder with ```ExeOptions.txt``` file as follows:
 
 ```
 serve
 ```
 
-The ExecStart line is generated like as follows:
+The ExecStart line is generated as follows:
 
 ```
-ExecStart=/home/ueda/github/pocketbase/pocketbase serve
+ExecStart=/home/pi/github/pocketbase/pocketbase serve
 ```
 
 
