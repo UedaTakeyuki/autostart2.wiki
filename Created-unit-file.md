@@ -35,7 +35,25 @@ ExecStart=${TARGET_DIR}/cl
 
 The ```${TARGET_DIR}``` mentioned above is a [Pre-defined shell variable](#3-pre-defined-shell-variable) I'll explain in a later section.
 
-# 2. Add options to each section.
+# 2 Add running options to ```ExecStart```
+If the file ExeOptions.txt is found, its content will be appended to ExecStart as runtime arguments.
+
+Example:
+
+In the ```/home/ueda/github/pocketbase``` folder with ```ExeOptions.txt``` file as follows:
+
+```
+serve
+```
+
+The ExecStart line is generated like as follows:
+
+```
+ExecStart=/home/ueda/github/pocketbase/pocketbase serve
+```
+
+
+# 3. Add options to each section.
 If the makeunitfile script finds the following script file in the same directory, makeunitfile executes it and adds these outputs to each section of the unit file.
 
 - script files
@@ -78,7 +96,7 @@ Environment=DISPLAY=:0
 WantedBy=multi-user.target
 ```
 
-# 3. Pre-defined shell variable.
+# 4. Pre-defined shell variable.
 There are **Pre-defined shell variables*** which is available in both ```1. Change options from default value``` script and ```2. Add options to each section``` script as follows:
 
 - TARGET_DIR:  
